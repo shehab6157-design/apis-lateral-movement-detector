@@ -22,6 +22,8 @@ audit_trail.jsonl
 # --- evaluation outputs (regenerate from the scripts) ---
 lanl_evaluation_results.json
 auth_evaluation_results.json
+fair_eval_results*/
+fair_eval_smoke*/
 
 # --- python ---
 __pycache__/

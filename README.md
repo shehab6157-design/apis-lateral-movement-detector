@@ -11,13 +11,102 @@ Multi-Source Cyber-Security Events* dataset: 17,684 real computers, 58 days of r
 enterprise traffic, and a genuine red-team engagement labelled independently by
 someone who had never seen this code.
 
-Every number below is reproducible from the scripts in this repository.
+In December 2026 it was re-tested under the stricter protocol of a 2026 research
+paper, on every computer and every day after a 41-hour training window. Those results
+are lower than the original ones, and they are shown first.
+
+The LANL numbers below come from scripts in this repository and the public dataset,
+and the fair re-test re-checks the final ones automatically. The AI-agent numbers come
+from traces that are not published (see [Data](#data)).
 
 ---
 
 ## Headline results
 
-### Network-flow detection
+### Fair re-test on LANL (December 2026)
+
+The original results further down were measured on a single day of the dataset
+(day 8), the same day the detectors were tuned on, and on about 305 of the computers.
+To check whether they hold up, APIS was re-run under the protocol from Corentin
+Larroche, [*On fair and realistic performance evaluations for graph-based lateral
+movement detectors*](https://arxiv.org/abs/2607.29390) (ANSSI, 2026): learn only from
+the first 41 hours, then score every remote logon after that, on every computer, with
+nothing filtered out. The harness is in [`fair_eval/`](fair_eval/).
+
+**In short:** the original 40% came from day 8, which holds 42% of all the attacked
+computer pairs in the test period. On the other days the detectors catch a similar
+share of attacks with fewer false alarms per day, but attacks are much rarer, so
+precision falls to 4.7%. What holds up is agreement between the two domains: it is
+still about 85 times more precise than either domain alone.
+
+The harness checks itself before reporting anything. Every check passed:
+
+- It rebuilt the paper's test set exactly: 369,569,626 events, 16,159 computers and
+  702 red-team events.
+- The 41-hour training window contains no red-team activity.
+- Run in the original set-up, it reproduces the final original numbers in this README
+  exactly.
+- The faster flow detector it uses gives exactly the same alerts as the original on
+  real data (330,749 alerts on day 1 for every computer, and 468,306 on day 8 for the
+  original 305 computers).
+
+**Against published detectors**, on the paper's exact test set: 358,864,145 remote
+logon events after hour 41, 702 of them red-team.
+
+| Detector | Data it uses | AUC | Average precision |
+|---|---|---:|---:|
+| PIKACHU (paper's re-test) | logons | 78.28% | 0.00% |
+| EULER (paper's re-test) | logons | 97.97% | 0.02% |
+| Argus (paper's re-test) | logons | 98.44% | 0.09% |
+| Simple rule: "this computer pair was never seen before" | logons | 68.07% | 0.051% |
+| APIS identity layer | logons | 96.09% | 0.017% |
+| APIS identity layer + network agreement | logons **and network flows** | 96.12% | **0.22%** |
+
+- Under this protocol, EULER's average precision fell from the 5.23% its authors
+  reported to 0.02%, and Argus's from 32.27% to 0.09%. A few hundred attack events
+  hidden among hundreds of millions is a very hard problem, and no detector in this
+  table solves it.
+- On logons alone, APIS's AUC is below EULER's and Argus's. Its average precision is
+  about EULER's level, below Argus and below the simple never-seen-pair rule.
+- With network agreement, APIS has the highest average precision in the table, with
+  two caveats. It uses network flows, which the other detectors do not, so this shows
+  the value of a second data source rather than a better logon model. And these
+  scores include day 8, the day APIS's thresholds were tuned on.
+- As an alert rule, "alert only when both sides agree" would have raised 953 alerts in
+  56 days (about 17 a day), 37 of them on red-team activity: 3.9% precision, catching
+  5.3% of red-team events.
+
+**Same method as the original tables** (a flagged computer pair counts once per day),
+now on every computer and every test day:
+
+|  | Precision, day 8 (tuning day) | Precision, all other test days | Attacked pairs caught, other days | False pairs, other days |
+|---|---:|---:|---:|---:|
+| Network alone | 0.62% | 0.06% | 16 of 237 (6.8%) | 29,058 |
+| Identity alone | 1.71% | 0.06% | 223 of 237 (94.1%) | 402,432 |
+| Both agree | **40.6%** | **4.7%** | 15 of 237 (6.3%) | 306 |
+
+- The 40% was real on day 8: with every computer and the fair training window, day 8
+  still gives 40.6%.
+- Day 8 is unusual. It holds 173 of the 410 attacked computer pairs in the test
+  period, against about 4 a day on the other days. On those days the detection rates
+  stay close to day 8's and there are fewer false alarms per day (5.5 a day when both
+  agree, against 19 on day 8), but with so few attacks, precision drops to 4.7%. So
+  although day 8 was the tuning day, the drop comes mainly from how rare attacks are,
+  not from overfitting to it.
+- Agreement between the two domains is still the strongest part of APIS: on the other
+  test days it is about 85 times more precise than either domain alone.
+- It catches only about 6% of attacked pairs, because the network side confirms so
+  few of them.
+
+### Original results on LANL (day 8, the tuning day)
+
+These tables record how the detectors were tuned, on day 8 (the day with the most
+red-team activity) and the roughly 305 computers that appear in red-team events. They
+are accurate for that set-up, and the fair re-test reproduces the final numbers
+exactly. But they come from a single, unusually attack-heavy day that was also the
+tuning day, so judge APIS by the fair re-test above.
+
+#### Network-flow detection
 
 Three evidence-driven fixes, applied in sequence, so each row adds one change to the row above. Three more were built, measured, and
 reverted when the numbers got worse.
@@ -32,7 +121,7 @@ reverted when the numbers got worse.
 **79.2% fewer false positives.** The trade-off is stated plainly: correct detections went from 18 to 13, while
 precision more than tripled, from 0.62% to 2.11%.
 
-### Identity and credential-theft detection
+#### Identity and credential-theft detection
 
 A separate investigation on Windows authentication data, with a real structural
 finding: stolen credentials inherit whatever access the real account already had, so
@@ -47,14 +136,15 @@ the highest-reach accounts deserve the *least* benefit of the doubt.
 
 **79.0% fewer false positives**, measured completely independently of the flow side.
 
-### When both detectors agree
+#### When both detectors agree
 
 |  | Network alone | Identity alone | Both agree |
 |---|---:|---:|---:|
 | Precision | 2.11% | 2.03% | **40.0%** |
 
-Roughly **19 times better precision** when two structurally independent domains
-corroborate each other.
+Roughly **19 times better precision** on day 8 when two structurally independent
+domains corroborate each other. On the other test days the gap grows to about 85
+times, but the precision itself falls to 4.7% (see the fair re-test above).
 
 ### AI-agent detection (Layer 9)
 
@@ -183,7 +273,8 @@ previous run and are resuming that state. That is correct behaviour, not a
 fault. Reset it:
 
 ```bash
-rm -f rolling_baseline_state.json adaptive_auth_baseline_state.json       adaptive_agent_baseline_state.json quorum_state.json audit_trail.jsonl
+rm -f rolling_baseline_state.json adaptive_auth_baseline_state.json \
+      adaptive_agent_baseline_state.json quorum_state.json audit_trail.jsonl
 ```
 
 See `samples/README.md` for what each file contains.
@@ -204,19 +295,29 @@ python agent_pipeline.py agent_events.txt
 python -m uvicorn api_server:app --reload     # REST API at /docs
 ```
 
+### Reproducing the fair re-test
+
+Needs `auth.txt.gz`, `flows.txt.gz` and `redteam.txt.gz` from the LANL dataset
+(about 8.7 GB).
+
+```bash
+python -m pytest fair_eval -q                                  # checks the harness, a few seconds
+python fair_eval/run_fair_lanl.py --data-dir /path/to/lanl     # the full run
+```
+
+The full run takes about 2 hours on a desktop PC with `pip install isal`. The report is
+written to `fair_eval_results/fair_eval_report.md` and starts with the self-checks.
+See [`fair_eval/README.md`](fair_eval/README.md) for details.
+
 ### Tests
 
 ```bash
-python -m pytest test_apis.py test_adaptive_integration.py test_auth_detector.py \
-  test_rolling_baseline.py test_cross_signal_correlator.py \
-  test_auth_pipeline_integration.py test_audit_trail.py test_api_server.py \
-  test_confidence_scoring.py test_flood_detection.py test_drift_monitor.py \
-  test_agent_detector.py test_claude_code_adapter.py test_agent_integration.py \
-  test_agent_attack_scenarios.py test_live_monitor_adaptive.py -q
+python -m pytest -q
 ```
 
-**236 tests**, including adversarial scenarios and tests that assert the system's
-*documented failures*, so a future change that silently breaks detection is caught.
+**252 tests** (plus one slow check that runs with `APIS_SLOW_TESTS=1`), including
+adversarial scenarios and tests that assert the system's *documented failures*, so a
+future change that silently breaks detection is caught.
 
 ---
 
@@ -227,13 +328,27 @@ listed here because a detector whose failure modes are undocumented cannot be tr
 in production.
 
 **Scope of evaluation**
-- Scoped to verified-clean training days and the highest-attack-density day of the
-  dataset, not all 58 days.
-- Network-flow extraction is scoped to the roughly 305 computers that appear in any labelled
-  red-team event, not all 17,684 computers in the dataset.
-- 2.11% precision is a large improvement over 0.62%, not a solved problem. Published
-  research treats lateral-movement detection as a genuinely hard, open class of
-  problem, and these numbers are consistent with that.
+- The original tables cover one day (day 8) and the roughly 305 computers in red-team
+  events, and day 8 is also the day the thresholds were tuned on. The fair re-test
+  removes these limits: every computer, every test day, and a baseline learned only
+  from the first 41 hours.
+- Across the other test days, where attacks are much rarer, precision is low: about
+  0.06% for each domain alone and 4.7% when both agree. Published research treats
+  lateral-movement detection as a hard, open problem: under the same protocol, the
+  published graph-based detectors reach 0.00% to 0.09% average precision.
+
+**Found by the fair re-test**
+- **Quorum confirmation picked out normal activity.** Raw identity alerts on computer
+  pairs that Layer 4's quorum had confirmed were the least precise: 1,671,055 alerts
+  with 17 red-team events (0.001%), against 0.035% on pairs it had not confirmed. The
+  400 alerts on quorum-confirmed pairs that the network side also confirmed contained
+  no red-team activity. The red team made only a few logons per target, and only 17
+  of its 702 events were alerts on quorum-confirmed pairs.
+- **The identity layer alone does not beat published detectors.** On logons alone,
+  its AUC (96.09%) is below EULER and Argus, and its average precision (0.017%) is
+  about EULER's level, below Argus and the simple never-seen-pair rule.
+- **The agreement tier misses most attacks.** It is the most precise part of APIS, but
+  it catches about 6% of attacked computer pairs, limited by the network side.
 
 **Known evasions: measured, reproducible, and left in the test suite**
 - **Read-only reconnaissance pivot.** An agent that reads sensitive targets but never
@@ -271,7 +386,10 @@ The LANL dataset is not included in this repository. It is about 8 GB and not mi
 redistribute. It is publicly available from Los Alamos National Laboratory:
 <https://csr.lanl.gov/data/cyber1/>
 
-The AI-agent traces were generated locally from real tool-call transcripts.
+The AI-agent traces were generated locally from real Claude Code tool-call
+transcripts (see `generate_agent_traces.py` and `generate_external_traces.py`). The
+trace file itself is not included, so the Layer 9 numbers cannot be re-run exactly
+from this repository; those scripts can generate a new corpus.
 
 Small synthetic samples for all three domains are included in `samples/`, so
 the system can be run end to end without any external download. They
