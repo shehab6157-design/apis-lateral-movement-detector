@@ -4,6 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>APIS — Adaptive Protective Immune System</title>
+<meta name="description" content="APIS finds attackers moving inside a network, stolen credentials and hijacked AI agents. Tested on every computer and every day of real Los Alamos National Laboratory data.">
+<link rel="canonical" href="https://shehab6157-design.github.io/apis-lateral-movement-detector/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="APIS, Adaptive Protective Immune System">
+<meta property="og:description" content="Finds attackers moving inside a network, stolen credentials and hijacked AI agents. Tested on every computer and every day of real Los Alamos data.">
+<meta property="og:url" content="https://shehab6157-design.github.io/apis-lateral-movement-detector/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -106,6 +112,17 @@
   th{font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--gold); font-weight:500; background:rgba(232,163,61,0.08);}
   td.num, th.num{text-align:right; font-family:'IBM Plex Mono', monospace;}
   tr:last-child td{font-weight:600; color:var(--yellow);}
+  /* on phones the tables tighten up so every column stays on the screen */
+  @media(max-width:640px){
+    .wrap{padding:0 16px;}
+    .panel{padding:26px 16px;}
+    .results-block{overflow-x:auto;}
+    table{font-size:13px;}
+    th,td{padding:10px 6px; vertical-align:top;}
+    th{font-size:11px; line-height:1.35;}
+    td.num, th.num{font-size:12px;}
+    th.num{font-size:11px;}
+  }
   .headline-stat{display:inline-flex; align-items:baseline; gap:6px; border:1px solid var(--line); padding:5px 14px; border-radius:20px; font-size:14px; margin-top:14px; color:var(--muted);}
   .headline-stat .n{font-family:'Fraunces', serif; font-weight:600; color:var(--yellow); font-size:17px;}
 
@@ -222,7 +239,7 @@ const SITE = {
     name: "APIS",
     full: "Adaptive Protective Immune System",
     author: "Shehab Shibli",
-    updated: "September 2026",
+    updated: "December 2026",
     github: "https://github.com/shehab6157-design"
   },
 
@@ -248,10 +265,10 @@ const SITE = {
       {cls:"bee", text:"Guard bee \u2014 Layer 1 &amp; 4, live"}
     ],
     proof: {
-      label: "False alarms before and after tuning \u2014 Los Alamos National Laboratory dataset, network-flow detection",
-      before: {value:"2,896", num:2896, caption:"false alarms, untuned first pass"},
-      after:  {value:"603",   num:603,  caption:"false alarms, after evidence-driven tuning"},
-      foot: "A 79.2% reduction. The trade-off: correct detections went from 18 to 13, while precision more than tripled (0.62% \u2192 2.11%). The identity-theft detector shows the same 79.0% reduction, measured completely independently."
+      label: "December 2026 re-test on Los Alamos National Laboratory data, every computer, on every test day it was not tuned on",
+      before: {value:"29,058", num:29058, caption:"false alarms, network side alone"},
+      after:  {value:"306",    num:306,   caption:"false alarms, when the login side has to agree"},
+      foot: "About 85 times more precise: 4.7% of the alerts are real attacks, against 0.06% for either side alone. The weak spot: it catches 15 of 237 attacked computer pairs, almost the same as the network side alone (16), because the network side sees so few of them."
     }
   },
 
@@ -284,11 +301,37 @@ const SITE = {
 
   results: {
     title: "Measured against real attack data",
-    intro: "Evaluated on the Los Alamos National Laboratory Comprehensive Multi-Source Cyber-Security Events dataset \u2014 real, anonymized enterprise traffic across 17,684 computers and 58 days, including a genuine, independently-labeled red-team engagement. Layer 9 was evaluated separately on 576 real AI-agent tool calls.",
+    intro: "Evaluated on the Los Alamos National Laboratory Comprehensive Multi-Source Cyber-Security Events dataset \u2014 real, anonymized enterprise traffic across 17,684 computers and 58 days, including a genuine, independently-labeled red-team engagement. In December 2026 it was tested again under the stricter rules of a 2026 research paper: learn from the first 41 hours only, then score every remote logon on every computer. Those results are lower than the first ones, and they come first. Layer 9 was evaluated separately on 576 real AI-agent tool calls.",
     blocks: [
       {
-        title:"Network-flow detection",
-        sub:"Three evidence-driven fixes, applied in sequence \u2014 each measured, and kept only because the real numbers supported it. Three more were built, measured, and honestly reverted when the numbers got worse.",
+        title:"Fair re-test, December 2026",
+        sub:"A flagged computer pair counts once per day, on every test day except day 8, the day the detectors were tuned on. Attacks are rare on these days, about 4 attacked pairs a day, so either side alone drowns in false alarms. What holds up is agreement between the two sides. On day 8, the busiest attack day, both sides together reach 40.6% precision.",
+        cols:["","False alarms (pairs)","Attacked pairs caught","Precision"],
+        rows:[
+          ["Network side alone","29,058","16 of 237 (6.8%)","0.06%"],
+          ["Login side alone","402,432","223 of 237 (94.1%)","0.06%"],
+          ["Both agree","306","15 of 237 (6.3%)","4.7%"]
+        ],
+        bars:[0.072, 1.0, 0.001],
+        stat:{value:"~85\u00D7", label:"more precise when both sides agree than either one alone"}
+      },
+      {
+        title:"Against published detectors",
+        sub:"The same test set as <a href=\"https://arxiv.org/abs/2607.29390\" target=\"_blank\" rel=\"noopener\">Larroche (ANSSI, 2026)</a>: 358,864,145 remote logons after hour 41, and 702 of them are red-team attacks. On logons alone, APIS is below EULER and Argus on AUC, and below Argus and a very simple rule on average precision. With network agreement it has the highest average precision here, with two caveats: it also uses network flows, which the others do not, and these scores include the tuning day. No detector in this table solves the problem.",
+        cols:["Detector","AUC","Average precision"],
+        rows:[
+          ["PIKACHU, re-tested in the paper","78.28%","0.00%"],
+          ["EULER, re-tested in the paper","97.97%","0.02%"],
+          ["Argus, re-tested in the paper","98.44%","0.09%"],
+          ["Simple rule: this computer pair was never seen before","68.07%","0.051%"],
+          ["APIS, login side only","96.09%","0.017%"],
+          ["APIS, login side with network agreement","96.12%","0.22%"]
+        ],
+        stat:{value:"0.22%", label:"average precision with network agreement"}
+      },
+      {
+        title:"First results: network-flow detection",
+        sub:"This table and the next two are the original results. They come from day 8 only, the busiest attack day and also the tuning day, on about 305 computers, so judge APIS by the re-test above. Three evidence-driven fixes, applied in sequence \u2014 each measured, and kept only because the real numbers supported it. Three more were built, measured, and honestly reverted when the numbers got worse.",
         cols:["Stage","False positives","True positives","Precision"],
         rows:[
           ["Original, untuned","2,896","18","0.62%"],
@@ -300,7 +343,7 @@ const SITE = {
         stat:{value:"79.2%", label:"fewer false positives overall"}
       },
       {
-        title:"Identity &amp; credential-theft detection",
+        title:"First results: identity &amp; credential-theft detection",
         sub:"A separate investigation on Windows authentication data, including a real structural discovery: stolen credentials inherit whatever access the real account already had \u2014 so the highest-reach accounts need the least benefit of the doubt.",
         cols:["Stage","False positives","True positives","Detection rate"],
         rows:[
@@ -313,11 +356,11 @@ const SITE = {
         stat:{value:"79.0%", label:"fewer false positives, recovered to 96.0% detection"}
       },
       {
-        title:"Combined: when both detectors agree",
-        sub:"Requiring independent agreement between the network and identity detectors produces a small number of very high-confidence alerts \u2014 a higher-trust tier layered on top of both, not a replacement for either.",
+        title:"First results: when both detectors agree",
+        sub:"Still day 8 only. Requiring independent agreement between the network and identity detectors produces a small number of very high-confidence alerts \u2014 a higher-trust tier layered on top of both, not a replacement for either.",
         cols:["","Network alone","Identity alone","Both agree"],
         rows:[["Precision","2.11%","2.03%","40.0%"]],
-        stat:{value:"~19\u00D7", label:"improvement in precision when both domains agree"}
+        stat:{value:"~19\u00D7", label:"improvement in precision on day 8 when both domains agree"}
       },
       {
         title:"AI-agent detection \u2014 Layer 9",
@@ -350,7 +393,9 @@ const SITE = {
     intro: "Stated directly, the same way every result above is.",
     lead: "This project does not claim to solve lateral-movement or credential-theft detection in general \u2014 each result documents one real, bounded, precisely-measured improvement, consistent with what published research treats as a genuinely hard, still-unsolved class of problem.",
     items: [
-      "Evaluation is scoped to verified-clean training days and the highest-attack-density day in the dataset, not the full 58 days.",
+      "When both sides have to agree, APIS catches only about 6% of the attacked computer pairs, because the network side sees so few of them.",
+      "On normal days each side alone raises far too many false alarms to use on its own: about 6 real attacks in every 10,000 alerts.",
+      "The thresholds were tuned while looking at day 8. The re-test reports that day separately and shows every other day on its own.",
       "Layer 9's attack scenarios are constructed \u2014 no public labelled dataset of AI-agent lateral movement exists. Its false-positive rate is real; its detection rate is not a real-world figure.",
       "Two agent pivot shapes are documented as evading detection: a read-only reconnaissance pivot, and a poisoned file placed inside the agent's own workspace.",
       "A threshold calibrated on one workload is a property of that workload, not of the detector. Layer 8's agent threshold degraded the moment the agent's job changed, and had to be recalibrated on real data."
@@ -362,7 +407,8 @@ const SITE = {
     body: "Every failed attempt, every real fix, and every number on this page is documented in full \u2014 including the parts that didn't work the first time, and the predictions that turned out wrong.",
     links: [
       {label:"GitHub", href:"https://github.com/shehab6157-design/apis-lateral-movement-detector", primary:true},
-      {label:"Development record", href:"https://github.com/shehab6157-design/apis-lateral-movement-detector#readme"}
+      {label:"Development record", href:"https://github.com/shehab6157-design/apis-lateral-movement-detector#readme"},
+      {label:"My portfolio", href:"https://shehab6157-design.github.io/"}
     ],
     meta: "Built by Shehab Shibli \u2014 Network Engineering &amp; Computer Security, Jordan University of Science and Technology"
   }
