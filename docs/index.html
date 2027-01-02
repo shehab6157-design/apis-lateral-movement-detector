@@ -3,13 +3,25 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>APIS — Adaptive Protective Immune System</title>
+<title>APIS: lateral movement detector for networks and AI agents</title>
 <meta name="description" content="APIS finds attackers moving inside a network, stolen credentials and hijacked AI agents. Tested on every computer and every day of real Los Alamos National Laboratory data.">
 <link rel="canonical" href="https://shehab6157-design.github.io/apis-lateral-movement-detector/">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Shehab Shibli">
 <meta property="og:title" content="APIS, Adaptive Protective Immune System">
 <meta property="og:description" content="Finds attackers moving inside a network, stolen credentials and hijacked AI agents. Tested on every computer and every day of real Los Alamos data.">
 <meta property="og:url" content="https://shehab6157-design.github.io/apis-lateral-movement-detector/">
+<meta property="og:image" content="https://shehab6157-design.github.io/og/apis-lateral-movement-detector.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="APIS: a golden honeycomb where one cell after another lights up.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Shehab Shibli">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230D0905'/%3E%3Cpath d='M32 7 53.6 19.5v25L32 57 10.4 44.5v-25z' fill='none' stroke='%23E3B04B' stroke-width='3.4' stroke-linejoin='round'/%3E%3Cpath d='M32 20.5 43 26.8v12.4L32 45.5 21 39.2V26.8z' fill='%23FFB43F'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+<script type="application/ld+json">
+{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://shehab6157-design.github.io/apis-lateral-movement-detector/", "url": "https://shehab6157-design.github.io/apis-lateral-movement-detector/", "name": "APIS: lateral movement detector for networks and AI agents", "description": "APIS finds attackers moving inside a network, stolen credentials and hijacked AI agents. Tested on every computer and every day of real Los Alamos National Laboratory data.", "isPartOf": {"@id": "https://shehab6157-design.github.io/#website"}, "about": {"@id": "https://shehab6157-design.github.io/apis-lateral-movement-detector/#project"}, "author": {"@id": "https://shehab6157-design.github.io/#shehab"}}, {"@type": "SoftwareSourceCode", "@id": "https://shehab6157-design.github.io/apis-lateral-movement-detector/#project", "name": "APIS", "alternateName": ["Adaptive Protective Immune System", "APIS Lateral Movement Detector"], "description": "APIS finds attackers moving inside a network, stolen credentials and hijacked AI agents. Tested on every computer and every day of real Los Alamos National Laboratory data.", "url": "https://shehab6157-design.github.io/apis-lateral-movement-detector/", "image": "https://shehab6157-design.github.io/og/apis-lateral-movement-detector.jpg", "codeRepository": "https://github.com/shehab6157-design/apis-lateral-movement-detector", "programmingLanguage": "Python", "license": "https://opensource.org/license/mit", "author": {"@id": "https://shehab6157-design.github.io/#shehab"}, "inLanguage": "en", "dateModified": "2027-01-02", "keywords": "lateral movement detection, intrusion detection, pass the hash, credential theft, AI agent security, LANL dataset, MITRE ATT&CK"}, {"@type": "Person", "@id": "https://shehab6157-design.github.io/#shehab", "name": "Shehab Shibli", "url": "https://shehab6157-design.github.io/"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Shehab Shibli", "item": "https://shehab6157-design.github.io/"}, {"@type": "ListItem", "position": 2, "name": "APIS", "item": "https://shehab6157-design.github.io/apis-lateral-movement-detector/"}]}]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -226,291 +238,121 @@
 <div class="page">
 <nav><div class="wrap">
   <div class="brand"><span class="cell"></span> APIS</div>
-  <ul class="navlinks" id="navlinks"></ul>
+  <ul class="navlinks" id="navlinks"><li><a href="#what">What it does</a></li><li><a href="#architecture">Architecture</a></li><li><a href="#results">Real results</a></li><li><a href="#hardening">Hardening</a></li><li><a href="#honest">Limits</a></li></ul>
 </div></nav>
-<div id="app"></div>
+<div id="app">
+  <header class="hero">
+    <div class="wrap">
+      <p class="eyebrow-real reveal">A lateral-movement, credential-theft &amp; AI-agent detector, evaluated against real government network data</p>
+      <h1 class="title reveal">Most intrusion detectors are graded on their own homework. <em>This one wasn't.</em></h1>
+      <p class="lede reveal">APIS learns what's normal for every device, user and AI agent individually, then requires a suspicious pattern to repeat, or independent signals to agree, before it ever raises an alarm — modeled on how a honeybee colony defends itself with many imperfect, independent mechanisms rather than one.</p>
+      <div class="cta-row reveal"><a href="https://github.com/shehab6157-design/apis-lateral-movement-detector" class="btn btn-primary">View the code on GitHub</a><a href="#results" class="btn btn-secondary">See the real results</a></div>
+      <div class="legend reveal"><span><i class="dot ok"></i> Normal traffic entering the hive</span><span><i class="dot bad"></i> Suspicious traffic, intercepted</span><span><i class="dot bee"></i> Guard bee — Layer 1 &amp; 4, live</span></div>
+      <div class="proof reveal">
+        <p class="proof-label">December 2026 re-test on Los Alamos National Laboratory data, every computer, on every test day it was not tuned on</p>
+        <div class="proof-grid">
+          <div class="proof-col before"><div class="n" data-count="29058">29,058</div><div class="cap">false alarms, network side alone</div></div>
+          <div class="arrow">→</div>
+          <div class="proof-col after"><div class="n" data-count="306">306</div><div class="cap">false alarms, when the login side has to agree</div></div>
+        </div>
+        <div class="proof-foot">About 85 times more precise: 4.7% of the alerts are real attacks, against 0.06% for either side alone. The weak spot: it catches 15 of 237 attacked computer pairs, almost the same as the network side alone (16), because the network side sees so few of them.</div>
+      </div>
+    </div>
+  </header>
+  <section id="what"><div class="wrap"><div class="panel">
+    <div class="sec-head reveal"><h2>What it actually does</h2><p>Strip away the architecture and the metaphor, and here is the concrete job it performs.</p></div>
+    <div class="explain-grid">
+      <div class="reveal"><h3>Catches the second stage of a breach</h3><p>Most security tooling focuses on stopping the initial break-in. APIS is built for what happens after: an attacker already inside, moving from machine to machine or reusing a stolen login. That stage — lateral movement — is where a contained incident becomes a real breach.</p></div><div class="reveal"><h3>Judges each device, user and agent on its own terms</h3><p>There is no single global rule for “suspicious.” A domain controller making hundreds of automated connections an hour is normal for that machine and would be alarming for a laptop. Every profile is learned individually and keeps adapting safely over time.</p></div><div class="reveal"><h3>Never acts on a single piece of evidence</h3><p>One odd signal is not enough. Confirmation requires either the same suspicious pattern repeating, or two genuinely different kinds of suspicious behavior together — the same principle a colony uses before committing to a costly response.</p></div><div class="reveal"><h3>Explains and proves every decision</h3><p>Every confirmed alert carries the exact evidence behind it — the real numbers, not just a verdict — and that record is cryptographically chained, so it can prove afterward that nothing was quietly altered.</p></div>
+    </div>
+  </div></div></section>
+  <section id="architecture"><div class="wrap"><div class="panel">
+    <div class="sec-head reveal"><h2>Nine layers, one colony</h2><p>Each layer is modeled on a specific, verified honeybee defense mechanism — because a colony's layered, no-single-point-of-failure defense is a better fit for intrusion detection than any one strategy alone.</p></div>
+    <div class="comb-grid">
+      <div class="comb-cell reveal"><div class="num">01</div><h4>Guard Checkpoint</h4><p>Fast, rule-based first pass — immediate action on the clearest violations.</p></div><div class="comb-cell reveal"><div class="num">02</div><h4>The Queen</h4><p>Per-device baseline of normal peers, hours, volume, and fan-out.</p></div><div class="comb-cell reveal"><div class="num">03</div><h4>Alarm Broadcast</h4><p>Propagates a raw detection to the layers that corroborate it.</p></div><div class="comb-cell reveal"><div class="num">04</div><h4>Quorum Consensus</h4><p>No single signal ever confirms an alert alone — independent evidence must agree.</p></div><div class="comb-cell reveal"><div class="num">05</div><h4>Hygienic Cleanup</h4><p>Proactively audits stale, never-re-verified trust relationships.</p></div><div class="comb-cell reveal"><div class="num">06</div><h4>Containment</h4><p>Real network isolation and alert delivery once a threat is confirmed.</p></div><div class="comb-cell reveal"><div class="num">07</div><h4>Chemical Mimicry</h4><p>Detects stolen-credential reuse — Pass-the-Hash and Pass-the-Ticket.</p></div><div class="comb-cell reveal"><div class="num">08</div><h4>Collective Overwhelm</h4><p>Correlates weak signals across sources into one high-confidence escalation.</p></div><div class="comb-cell reveal"><div class="num">09</div><h4>Agent Behaviour</h4><p>AI agents hijacked by prompt injection: legitimate credentials, rewritten intent. Evaluated on 576 real tool calls.</p></div>
+    </div>
+  </div></div></section>
+  <section id="results"><div class="wrap"><div class="panel">
+    <div class="sec-head reveal"><h2>Measured against real attack data</h2><p>Evaluated on the Los Alamos National Laboratory Comprehensive Multi-Source Cyber-Security Events dataset — real, anonymized enterprise traffic across 17,684 computers and 58 days, including a genuine, independently-labeled red-team engagement. In December 2026 it was tested again under the stricter rules of a 2026 research paper: learn from the first 41 hours only, then score every remote logon on every computer. Those results are lower than the first ones, and they come first. Layer 9 was evaluated separately on 576 real AI-agent tool calls.</p></div>
+    
+      <div class="results-block reveal">
+        <h3>Fair re-test, December 2026</h3>
+        <p class="results-sub">A flagged computer pair counts once per day, on every test day except day 8, the day the detectors were tuned on. Attacks are rare on these days, about 4 attacked pairs a day, so either side alone drowns in false alarms. What holds up is agreement between the two sides. On day 8, the busiest attack day, both sides together reach 40.6% precision.</p>
+        <table>
+          <thead><tr><th class=""></th><th class="num">False alarms (pairs)</th><th class="num">Attacked pairs caught</th><th class="num">Precision</th></tr></thead>
+          <tbody><tr><td class="">Network side alone</td><td class="num">29,058<div class="bar"><i data-w="7"></i></div></td><td class="num">16 of 237 (6.8%)</td><td class="num">0.06%</td></tr><tr><td class="">Login side alone</td><td class="num">402,432<div class="bar"><i data-w="100"></i></div></td><td class="num">223 of 237 (94.1%)</td><td class="num">0.06%</td></tr><tr><td class="">Both agree</td><td class="num">306<div class="bar"><i data-w="0"></i></div></td><td class="num">15 of 237 (6.3%)</td><td class="num">4.7%</td></tr></tbody>
+        </table>
+        <div class="headline-stat"><span class="n">~85×</span> more precise when both sides agree than either one alone</div>
+      </div>
+      <div class="results-block reveal">
+        <h3>Against published detectors</h3>
+        <p class="results-sub">The same test set as <a href="https://arxiv.org/abs/2607.29390" target="_blank" rel="noopener">Larroche (ANSSI, 2026)</a>: 358,864,145 remote logons after hour 41, and 702 of them are red-team attacks. On logons alone, APIS is below EULER and Argus on AUC, and below Argus and a very simple rule on average precision. With network agreement it has the highest average precision here, with two caveats: it also uses network flows, which the others do not, and these scores include the tuning day. No detector in this table solves the problem.</p>
+        <table>
+          <thead><tr><th class="">Detector</th><th class="num">AUC</th><th class="num">Average precision</th></tr></thead>
+          <tbody><tr><td class="">PIKACHU, re-tested in the paper</td><td class="num">78.28%</td><td class="num">0.00%</td></tr><tr><td class="">EULER, re-tested in the paper</td><td class="num">97.97%</td><td class="num">0.02%</td></tr><tr><td class="">Argus, re-tested in the paper</td><td class="num">98.44%</td><td class="num">0.09%</td></tr><tr><td class="">Simple rule: this computer pair was never seen before</td><td class="num">68.07%</td><td class="num">0.051%</td></tr><tr><td class="">APIS, login side only</td><td class="num">96.09%</td><td class="num">0.017%</td></tr><tr><td class="">APIS, login side with network agreement</td><td class="num">96.12%</td><td class="num">0.22%</td></tr></tbody>
+        </table>
+        <div class="headline-stat"><span class="n">0.22%</span> average precision with network agreement</div>
+      </div>
+      <div class="results-block reveal">
+        <h3>First results: network-flow detection</h3>
+        <p class="results-sub">This table and the next two are the original results. They come from day 8 only, the busiest attack day and also the tuning day, on about 305 computers, so judge APIS by the re-test above. Three evidence-driven fixes, applied in sequence — each measured, and kept only because the real numbers supported it. Three more were built, measured, and honestly reverted when the numbers got worse.</p>
+        <table>
+          <thead><tr><th class="">Stage</th><th class="num">False positives</th><th class="num">True positives</th><th class="num">Precision</th></tr></thead>
+          <tbody><tr><td class="">Original, untuned</td><td class="num">2,896<div class="bar"><i data-w="100"></i></div></td><td class="num">18</td><td class="num">0.62%</td></tr><tr><td class="">+ personalized repetition threshold</td><td class="num">1,337<div class="bar"><i data-w="46"></i></div></td><td class="num">18</td><td class="num">1.33%</td></tr><tr><td class="">+ excluded an unreliable signal from confirmation</td><td class="num">837<div class="bar"><i data-w="29"></i></div></td><td class="num">13</td><td class="num">1.53%</td></tr><tr><td class="">+ extended clean training window</td><td class="num">603<div class="bar"><i data-w="21"></i></div></td><td class="num">13</td><td class="num">2.11%</td></tr></tbody>
+        </table>
+        <div class="headline-stat"><span class="n">79.2%</span> fewer false positives overall</div>
+      </div>
+      <div class="results-block reveal">
+        <h3>First results: identity &amp; credential-theft detection</h3>
+        <p class="results-sub">A separate investigation on Windows authentication data, including a real structural discovery: stolen credentials inherit whatever access the real account already had — so the highest-reach accounts need the least benefit of the doubt.</p>
+        <table>
+          <thead><tr><th class="">Stage</th><th class="num">False positives</th><th class="num">True positives</th><th class="num">Detection rate</th></tr></thead>
+          <tbody><tr><td class="">Original, untuned</td><td class="num">38,131<div class="bar"><i data-w="100"></i></div></td><td class="num">168</td><td class="num">97.1%</td></tr><tr><td class="">+ excluded routine machine-account noise</td><td class="num">22,477<div class="bar"><i data-w="59"></i></div></td><td class="num">168</td><td class="num">97.1%</td></tr><tr><td class="">+ per-user known-destination baseline</td><td class="num">7,824<div class="bar"><i data-w="21"></i></div></td><td class="num">143</td><td class="num">82.7%</td></tr><tr><td class="">+ privilege-aware threshold</td><td class="num">7,991<div class="bar"><i data-w="21"></i></div></td><td class="num">166</td><td class="num">96.0%</td></tr></tbody>
+        </table>
+        <div class="headline-stat"><span class="n">79.0%</span> fewer false positives, recovered to 96.0% detection</div>
+      </div>
+      <div class="results-block reveal">
+        <h3>First results: when both detectors agree</h3>
+        <p class="results-sub">Still day 8 only. Requiring independent agreement between the network and identity detectors produces a small number of very high-confidence alerts — a higher-trust tier layered on top of both, not a replacement for either.</p>
+        <table>
+          <thead><tr><th class=""></th><th class="num">Network alone</th><th class="num">Identity alone</th><th class="num">Both agree</th></tr></thead>
+          <tbody><tr><td class="">Precision</td><td class="num">2.11%</td><td class="num">2.03%</td><td class="num">40.0%</td></tr></tbody>
+        </table>
+        <div class="headline-stat"><span class="n">~19×</span> improvement in precision on day 8 when both domains agree</div>
+      </div>
+      <div class="results-block reveal">
+        <h3>AI-agent detection — Layer 9</h3>
+        <p class="results-sub">Evaluated on 576 real AI-agent tool calls across 99 sessions and three different workloads. The key signal was proposed, falsified on real traces, rebuilt on a structural distinction, and then validated on sessions generated after the change — not on the data that motivated it.</p>
+        <table>
+          <thead><tr><th class="">Corpus</th><th class="num">Untrusted inputs</th><th class="num">False positives</th><th class="num">Pivot signal in false positives</th></tr></thead>
+          <tbody><tr><td class="">484 calls — coding work only</td><td class="num">5</td><td class="num">1 / 194</td><td class="num">0</td></tr><tr><td class="">510 calls — research added</td><td class="num">22</td><td class="num">7 / 204</td><td class="num">4 — rule falsified</td></tr><tr><td class="">576 calls — fresh research sessions</td><td class="num">56</td><td class="num">5 / 231</td><td class="num">0 — rule rebuilt</td></tr></tbody>
+        </table>
+        <div class="headline-stat"><span class="n">2.2%</span> false-positive rate on 231 unseen benign events</div>
+      </div>
+  </div></div></section>
+  <section id="hardening"><div class="wrap"><div class="panel">
+    <div class="sec-head reveal"><h2>Hardened against real attacks on the detector itself</h2><p>A detector that adapts over time is itself a target. Each of the following responds to a specific, documented real-world technique — not a hypothetical.</p></div>
+    <div class="harden-list">
+      <div class="harden-item"><div><span class="tag">MITRE T1562</span><h4>Flood-evasion resistance</h4></div><p>Real 2026 industry research documents attackers deliberately flooding a system with noise to bury a genuine alert. A live adversarial test proved the first two fixes attempted here didn't work — the final version correctly separated a real attack from 50 decoys, leaving 96% of the noise unboosted.</p></div><div class="harden-item"><div><span class="tag">EU AI Act · Article 12</span><h4>Cryptographically chained audit log</h4></div><p>Every confirmed decision is SHA-256 hash-chained, directly responding to the logging requirement for autonomous AI decisions that became enforceable in August 2026. A real tampering attempt — editing a past record by hand — was caught and pinpointed to the exact altered entry.</p></div><div class="harden-item"><div><span class="tag">Gradual poisoning</span><h4>Boiling-frog drift monitoring</h4></div><p>An adaptive baseline can be slowly poisoned by many individually-invisible changes. A real test constructed 60 rows of traffic that stayed under every existing threshold, yet climbed 67% in one direction — invisible to every other layer, and caught by this one.</p></div><div class="harden-item"><div><span class="tag">MITRE ATLAS · AML.T0051.001</span><h4>Agent hijack detection</h4></div><p>Indirect prompt injection turns a legitimate agent against its own network using its own credentials. The detection signal was falsified once on real traces, rebuilt around where a write lands relative to what was just read, and re-validated on 56 untrusted inputs it had never seen.</p></div><div class="harden-item"><div><span class="tag">Self-healing</span><h4>Adaptive baseline, safe by construction</h4></div><p>The baseline only ever learns from traffic already confirmed safe — zero raw signals, or a human-reviewed suppression. Verified across three real, sequential runs: flagged, suppressed by a human, then correctly never flagged again. Wired into the batch pipeline, the live packet monitor, and the API alike.</p></div>
+    </div>
+  </div></div></section>
+  <section id="honest"><div class="wrap"><div class="panel">
+    <div class="sec-head reveal"><h2>Where this stops short</h2><p>Stated directly, the same way every result above is.</p></div>
+    <div class="honest-box reveal">
+      <p>This project does not claim to solve lateral-movement or credential-theft detection in general — each result documents one real, bounded, precisely-measured improvement, consistent with what published research treats as a genuinely hard, still-unsolved class of problem.</p>
+      <ul><li>When both sides have to agree, APIS catches only about 6% of the attacked computer pairs, because the network side sees so few of them.</li><li>On normal days each side alone raises far too many false alarms to use on its own: about 6 real attacks in every 10,000 alerts.</li><li>The thresholds were tuned while looking at day 8. The re-test reports that day separately and shows every other day on its own.</li><li>Layer 9's attack scenarios are constructed — no public labelled dataset of AI-agent lateral movement exists. Its false-positive rate is real; its detection rate is not a real-world figure.</li><li>Two agent pivot shapes are documented as evading detection: a read-only reconnaissance pivot, and a poisoned file placed inside the agent's own workspace.</li><li>A threshold calibrated on one workload is a property of that workload, not of the detector. Layer 8's agent threshold degraded the moment the agent's job changed, and had to be recalibrated on real data.</li></ul>
+    </div>
+  </div></div></section>
+  <footer><div class="wrap">
+    <h2 class="reveal">Read the full record</h2>
+    <p class="reveal">Every failed attempt, every real fix, and every number on this page is documented in full — including the parts that didn't work the first time, and the predictions that turned out wrong.</p>
+    <div class="foot-links reveal"><a href="https://github.com/shehab6157-design/apis-lateral-movement-detector" class="btn btn-primary">GitHub</a><a href="https://github.com/shehab6157-design/apis-lateral-movement-detector#readme" class="btn btn-secondary">Development record</a><a href="https://shehab6157-design.github.io/" class="btn btn-secondary">My portfolio</a></div>
+    <div class="foot-meta">Built by Shehab Shibli — Network Engineering &amp; Computer Security, Jordan University of Science and Technology</div>
+    <div class="foot-meta">More of my projects: <a href="/core-defense/">Core Defense</a>, <a href="/mcp-security-proxy/">MCP Security Proxy</a>, <a href="/rightpart-work-instructions/">RightPart</a> and <a href="/">all of them</a></div>
+  </div></footer>
+</div>
 </div>
 
 <script>
-/* =====================================================================
-   CONTENT — every word on this page comes from here.
-   ===================================================================== */
-const SITE = {
-  meta: {
-    name: "APIS",
-    full: "Adaptive Protective Immune System",
-    author: "Shehab Shibli",
-    updated: "December 2026",
-    github: "https://github.com/shehab6157-design"
-  },
-
-  nav: [
-    {label:"What it does", href:"#what"},
-    {label:"Architecture",  href:"#architecture"},
-    {label:"Real results",  href:"#results"},
-    {label:"Hardening",     href:"#hardening"},
-    {label:"Limits",        href:"#honest"}
-  ],
-
-  hero: {
-    eyebrow: "A lateral-movement, credential-theft &amp; AI-agent detector, evaluated against real government network data",
-    title: "Most intrusion detectors are graded on their own homework. <em>This one wasn't.</em>",
-    lede: "APIS learns what's normal for every device, user and AI agent individually, then requires a suspicious pattern to repeat, or independent signals to agree, before it ever raises an alarm \u2014 modeled on how a honeybee colony defends itself with many imperfect, independent mechanisms rather than one.",
-    ctas: [
-      {label:"View the code on GitHub", href:"https://github.com/shehab6157-design/apis-lateral-movement-detector", primary:true},
-      {label:"See the real results", href:"#results"}
-    ],
-    legend: [
-      {cls:"ok",  text:"Normal traffic entering the hive"},
-      {cls:"bad", text:"Suspicious traffic, intercepted"},
-      {cls:"bee", text:"Guard bee \u2014 Layer 1 &amp; 4, live"}
-    ],
-    proof: {
-      label: "December 2026 re-test on Los Alamos National Laboratory data, every computer, on every test day it was not tuned on",
-      before: {value:"29,058", num:29058, caption:"false alarms, network side alone"},
-      after:  {value:"306",    num:306,   caption:"false alarms, when the login side has to agree"},
-      foot: "About 85 times more precise: 4.7% of the alerts are real attacks, against 0.06% for either side alone. The weak spot: it catches 15 of 237 attacked computer pairs, almost the same as the network side alone (16), because the network side sees so few of them."
-    }
-  },
-
-  what: {
-    title: "What it actually does",
-    intro: "Strip away the architecture and the metaphor, and here is the concrete job it performs.",
-    items: [
-      {h:"Catches the second stage of a breach", p:"Most security tooling focuses on stopping the initial break-in. APIS is built for what happens after: an attacker already inside, moving from machine to machine or reusing a stolen login. That stage \u2014 lateral movement \u2014 is where a contained incident becomes a real breach."},
-      {h:"Judges each device, user and agent on its own terms", p:"There is no single global rule for \u201Csuspicious.\u201D A domain controller making hundreds of automated connections an hour is normal for that machine and would be alarming for a laptop. Every profile is learned individually and keeps adapting safely over time."},
-      {h:"Never acts on a single piece of evidence", p:"One odd signal is not enough. Confirmation requires either the same suspicious pattern repeating, or two genuinely different kinds of suspicious behavior together \u2014 the same principle a colony uses before committing to a costly response."},
-      {h:"Explains and proves every decision", p:"Every confirmed alert carries the exact evidence behind it \u2014 the real numbers, not just a verdict \u2014 and that record is cryptographically chained, so it can prove afterward that nothing was quietly altered."}
-    ]
-  },
-
-  architecture: {
-    title: "Nine layers, one colony",
-    intro: "Each layer is modeled on a specific, verified honeybee defense mechanism \u2014 because a colony's layered, no-single-point-of-failure defense is a better fit for intrusion detection than any one strategy alone.",
-    layers: [
-      {num:"01", name:"Guard Checkpoint",     p:"Fast, rule-based first pass \u2014 immediate action on the clearest violations."},
-      {num:"02", name:"The Queen",            p:"Per-device baseline of normal peers, hours, volume, and fan-out."},
-      {num:"03", name:"Alarm Broadcast",      p:"Propagates a raw detection to the layers that corroborate it."},
-      {num:"04", name:"Quorum Consensus",     p:"No single signal ever confirms an alert alone \u2014 independent evidence must agree."},
-      {num:"05", name:"Hygienic Cleanup",     p:"Proactively audits stale, never-re-verified trust relationships."},
-      {num:"06", name:"Containment",          p:"Real network isolation and alert delivery once a threat is confirmed."},
-      {num:"07", name:"Chemical Mimicry",     p:"Detects stolen-credential reuse \u2014 Pass-the-Hash and Pass-the-Ticket."},
-      {num:"08", name:"Collective Overwhelm", p:"Correlates weak signals across sources into one high-confidence escalation."},
-      {num:"09", name:"Agent Behaviour",      p:"AI agents hijacked by prompt injection: legitimate credentials, rewritten intent. Evaluated on 576 real tool calls."}
-    ]
-  },
-
-  results: {
-    title: "Measured against real attack data",
-    intro: "Evaluated on the Los Alamos National Laboratory Comprehensive Multi-Source Cyber-Security Events dataset \u2014 real, anonymized enterprise traffic across 17,684 computers and 58 days, including a genuine, independently-labeled red-team engagement. In December 2026 it was tested again under the stricter rules of a 2026 research paper: learn from the first 41 hours only, then score every remote logon on every computer. Those results are lower than the first ones, and they come first. Layer 9 was evaluated separately on 576 real AI-agent tool calls.",
-    blocks: [
-      {
-        title:"Fair re-test, December 2026",
-        sub:"A flagged computer pair counts once per day, on every test day except day 8, the day the detectors were tuned on. Attacks are rare on these days, about 4 attacked pairs a day, so either side alone drowns in false alarms. What holds up is agreement between the two sides. On day 8, the busiest attack day, both sides together reach 40.6% precision.",
-        cols:["","False alarms (pairs)","Attacked pairs caught","Precision"],
-        rows:[
-          ["Network side alone","29,058","16 of 237 (6.8%)","0.06%"],
-          ["Login side alone","402,432","223 of 237 (94.1%)","0.06%"],
-          ["Both agree","306","15 of 237 (6.3%)","4.7%"]
-        ],
-        bars:[0.072, 1.0, 0.001],
-        stat:{value:"~85\u00D7", label:"more precise when both sides agree than either one alone"}
-      },
-      {
-        title:"Against published detectors",
-        sub:"The same test set as <a href=\"https://arxiv.org/abs/2607.29390\" target=\"_blank\" rel=\"noopener\">Larroche (ANSSI, 2026)</a>: 358,864,145 remote logons after hour 41, and 702 of them are red-team attacks. On logons alone, APIS is below EULER and Argus on AUC, and below Argus and a very simple rule on average precision. With network agreement it has the highest average precision here, with two caveats: it also uses network flows, which the others do not, and these scores include the tuning day. No detector in this table solves the problem.",
-        cols:["Detector","AUC","Average precision"],
-        rows:[
-          ["PIKACHU, re-tested in the paper","78.28%","0.00%"],
-          ["EULER, re-tested in the paper","97.97%","0.02%"],
-          ["Argus, re-tested in the paper","98.44%","0.09%"],
-          ["Simple rule: this computer pair was never seen before","68.07%","0.051%"],
-          ["APIS, login side only","96.09%","0.017%"],
-          ["APIS, login side with network agreement","96.12%","0.22%"]
-        ],
-        stat:{value:"0.22%", label:"average precision with network agreement"}
-      },
-      {
-        title:"First results: network-flow detection",
-        sub:"This table and the next two are the original results. They come from day 8 only, the busiest attack day and also the tuning day, on about 305 computers, so judge APIS by the re-test above. Three evidence-driven fixes, applied in sequence \u2014 each measured, and kept only because the real numbers supported it. Three more were built, measured, and honestly reverted when the numbers got worse.",
-        cols:["Stage","False positives","True positives","Precision"],
-        rows:[
-          ["Original, untuned","2,896","18","0.62%"],
-          ["+ personalized repetition threshold","1,337","18","1.33%"],
-          ["+ excluded an unreliable signal from confirmation","837","13","1.53%"],
-          ["+ extended clean training window","603","13","2.11%"]
-        ],
-        bars:[1.0, 0.462, 0.289, 0.208],
-        stat:{value:"79.2%", label:"fewer false positives overall"}
-      },
-      {
-        title:"First results: identity &amp; credential-theft detection",
-        sub:"A separate investigation on Windows authentication data, including a real structural discovery: stolen credentials inherit whatever access the real account already had \u2014 so the highest-reach accounts need the least benefit of the doubt.",
-        cols:["Stage","False positives","True positives","Detection rate"],
-        rows:[
-          ["Original, untuned","38,131","168","97.1%"],
-          ["+ excluded routine machine-account noise","22,477","168","97.1%"],
-          ["+ per-user known-destination baseline","7,824","143","82.7%"],
-          ["+ privilege-aware threshold","7,991","166","96.0%"]
-        ],
-        bars:[1.0, 0.589, 0.205, 0.210],
-        stat:{value:"79.0%", label:"fewer false positives, recovered to 96.0% detection"}
-      },
-      {
-        title:"First results: when both detectors agree",
-        sub:"Still day 8 only. Requiring independent agreement between the network and identity detectors produces a small number of very high-confidence alerts \u2014 a higher-trust tier layered on top of both, not a replacement for either.",
-        cols:["","Network alone","Identity alone","Both agree"],
-        rows:[["Precision","2.11%","2.03%","40.0%"]],
-        stat:{value:"~19\u00D7", label:"improvement in precision on day 8 when both domains agree"}
-      },
-      {
-        title:"AI-agent detection \u2014 Layer 9",
-        sub:"Evaluated on 576 real AI-agent tool calls across 99 sessions and three different workloads. The key signal was proposed, falsified on real traces, rebuilt on a structural distinction, and then validated on sessions generated after the change \u2014 not on the data that motivated it.",
-        cols:["Corpus","Untrusted inputs","False positives","Pivot signal in false positives"],
-        rows:[
-          ["484 calls \u2014 coding work only","5","1 / 194","0"],
-          ["510 calls \u2014 research added","22","7 / 204","4 \u2014 rule falsified"],
-          ["576 calls \u2014 fresh research sessions","56","5 / 231","0 \u2014 rule rebuilt"]
-        ],
-        stat:{value:"2.2%", label:"false-positive rate on 231 unseen benign events"}
-      }
-    ]
-  },
-
-  hardening: {
-    title: "Hardened against real attacks on the detector itself",
-    intro: "A detector that adapts over time is itself a target. Each of the following responds to a specific, documented real-world technique \u2014 not a hypothetical.",
-    items: [
-      {tag:"MITRE T1562", h:"Flood-evasion resistance", p:"Real 2026 industry research documents attackers deliberately flooding a system with noise to bury a genuine alert. A live adversarial test proved the first two fixes attempted here didn't work \u2014 the final version correctly separated a real attack from 50 decoys, leaving 96% of the noise unboosted."},
-      {tag:"EU AI Act \u00B7 Article 12", h:"Cryptographically chained audit log", p:"Every confirmed decision is SHA-256 hash-chained, directly responding to the logging requirement for autonomous AI decisions that became enforceable in August 2026. A real tampering attempt \u2014 editing a past record by hand \u2014 was caught and pinpointed to the exact altered entry."},
-      {tag:"Gradual poisoning", h:"Boiling-frog drift monitoring", p:"An adaptive baseline can be slowly poisoned by many individually-invisible changes. A real test constructed 60 rows of traffic that stayed under every existing threshold, yet climbed 67% in one direction \u2014 invisible to every other layer, and caught by this one."},
-      {tag:"MITRE ATLAS \u00B7 AML.T0051.001", h:"Agent hijack detection", p:"Indirect prompt injection turns a legitimate agent against its own network using its own credentials. The detection signal was falsified once on real traces, rebuilt around where a write lands relative to what was just read, and re-validated on 56 untrusted inputs it had never seen."},
-      {tag:"Self-healing", h:"Adaptive baseline, safe by construction", p:"The baseline only ever learns from traffic already confirmed safe \u2014 zero raw signals, or a human-reviewed suppression. Verified across three real, sequential runs: flagged, suppressed by a human, then correctly never flagged again. Wired into the batch pipeline, the live packet monitor, and the API alike."}
-    ]
-  },
-
-  honest: {
-    title: "Where this stops short",
-    intro: "Stated directly, the same way every result above is.",
-    lead: "This project does not claim to solve lateral-movement or credential-theft detection in general \u2014 each result documents one real, bounded, precisely-measured improvement, consistent with what published research treats as a genuinely hard, still-unsolved class of problem.",
-    items: [
-      "When both sides have to agree, APIS catches only about 6% of the attacked computer pairs, because the network side sees so few of them.",
-      "On normal days each side alone raises far too many false alarms to use on its own: about 6 real attacks in every 10,000 alerts.",
-      "The thresholds were tuned while looking at day 8. The re-test reports that day separately and shows every other day on its own.",
-      "Layer 9's attack scenarios are constructed \u2014 no public labelled dataset of AI-agent lateral movement exists. Its false-positive rate is real; its detection rate is not a real-world figure.",
-      "Two agent pivot shapes are documented as evading detection: a read-only reconnaissance pivot, and a poisoned file placed inside the agent's own workspace.",
-      "A threshold calibrated on one workload is a property of that workload, not of the detector. Layer 8's agent threshold degraded the moment the agent's job changed, and had to be recalibrated on real data."
-    ]
-  },
-
-  footer: {
-    title: "Read the full record",
-    body: "Every failed attempt, every real fix, and every number on this page is documented in full \u2014 including the parts that didn't work the first time, and the predictions that turned out wrong.",
-    links: [
-      {label:"GitHub", href:"https://github.com/shehab6157-design/apis-lateral-movement-detector", primary:true},
-      {label:"Development record", href:"https://github.com/shehab6157-design/apis-lateral-movement-detector#readme"},
-      {label:"My portfolio", href:"https://shehab6157-design.github.io/"}
-    ],
-    meta: "Built by Shehab Shibli \u2014 Network Engineering &amp; Computer Security, Jordan University of Science and Technology"
-  }
-};
-
-/* =====================================================================
-   RENDER — build the page from SITE
-   ===================================================================== */
-(function render(){
-  const nav = document.getElementById('navlinks');
-  nav.innerHTML = SITE.nav.map(n => `<li><a href="${n.href}">${n.label}</a></li>`).join('');
-
-  const H = SITE.hero;
-  const hero = `
-  <header class="hero">
-    <div class="wrap">
-      <p class="eyebrow-real reveal">${H.eyebrow}</p>
-      <h1 class="title reveal">${H.title}</h1>
-      <p class="lede reveal">${H.lede}</p>
-      <div class="cta-row reveal">${H.ctas.map(c=>`<a href="${c.href}" class="btn ${c.primary?'btn-primary':'btn-secondary'}">${c.label}</a>`).join('')}</div>
-      <div class="legend reveal">${H.legend.map(l=>`<span><i class="dot ${l.cls}"></i> ${l.text}</span>`).join('')}</div>
-      <div class="proof reveal">
-        <p class="proof-label">${H.proof.label}</p>
-        <div class="proof-grid">
-          <div class="proof-col before"><div class="n" data-count="${H.proof.before.num}">0</div><div class="cap">${H.proof.before.caption}</div></div>
-          <div class="arrow">\u2192</div>
-          <div class="proof-col after"><div class="n" data-count="${H.proof.after.num}">0</div><div class="cap">${H.proof.after.caption}</div></div>
-        </div>
-        <div class="proof-foot">${H.proof.foot}</div>
-      </div>
-    </div>
-  </header>`;
-
-  const W = SITE.what;
-  const what = `
-  <section id="what"><div class="wrap"><div class="panel">
-    <div class="sec-head reveal"><h2>${W.title}</h2><p>${W.intro}</p></div>
-    <div class="explain-grid">
-      ${W.items.map(i=>`<div class="reveal"><h3>${i.h}</h3><p>${i.p}</p></div>`).join('')}
-    </div>
-  </div></div></section>`;
-
-  const A = SITE.architecture;
-  const arch = `
-  <section id="architecture"><div class="wrap"><div class="panel">
-    <div class="sec-head reveal"><h2>${A.title}</h2><p>${A.intro}</p></div>
-    <div class="comb-grid">
-      ${A.layers.map(l=>`<div class="comb-cell reveal"><div class="num">${l.num}</div><h4>${l.name}</h4><p>${l.p}</p></div>`).join('')}
-    </div>
-  </div></div></section>`;
-
-  const R = SITE.results;
-  const results = `
-  <section id="results"><div class="wrap"><div class="panel">
-    <div class="sec-head reveal"><h2>${R.title}</h2><p>${R.intro}</p></div>
-    ${R.blocks.map(b=>`
-      <div class="results-block reveal">
-        <h3>${b.title}</h3>
-        <p class="results-sub">${b.sub}</p>
-        <table>
-          <thead><tr>${b.cols.map((c,i)=>`<th class="${i?'num':''}">${c}</th>`).join('')}</tr></thead>
-          <tbody>${b.rows.map((row,ri)=>`<tr>${row.map((cell,ci)=>{
-            const bar = (ci===1 && b.bars) ? `<div class="bar"><i data-w="${Math.round(b.bars[ri]*100)}"></i></div>` : '';
-            return `<td class="${ci?'num':''}">${cell}${bar}</td>`;
-          }).join('')}</tr>`).join('')}</tbody>
-        </table>
-        <div class="headline-stat"><span class="n">${b.stat.value}</span> ${b.stat.label}</div>
-      </div>`).join('')}
-  </div></div></section>`;
-
-  const Hd = SITE.hardening;
-  const hardening = `
-  <section id="hardening"><div class="wrap"><div class="panel">
-    <div class="sec-head reveal"><h2>${Hd.title}</h2><p>${Hd.intro}</p></div>
-    <div class="harden-list">
-      ${Hd.items.map(i=>`<div class="harden-item"><div><span class="tag">${i.tag}</span><h4>${i.h}</h4></div><p>${i.p}</p></div>`).join('')}
-    </div>
-  </div></div></section>`;
-
-  const O = SITE.honest;
-  const honest = `
-  <section id="honest"><div class="wrap"><div class="panel">
-    <div class="sec-head reveal"><h2>${O.title}</h2><p>${O.intro}</p></div>
-    <div class="honest-box reveal">
-      <p>${O.lead}</p>
-      <ul>${O.items.map(i=>`<li>${i}</li>`).join('')}</ul>
-    </div>
-  </div></div></section>`;
-
-  const F = SITE.footer;
-  const footer = `
-  <footer><div class="wrap">
-    <h2 class="reveal">${F.title}</h2>
-    <p class="reveal">${F.body}</p>
-    <div class="foot-links reveal">${F.links.map(l=>`<a href="${l.href}" class="btn ${l.primary?'btn-primary':'btn-secondary'}">${l.label}</a>`).join('')}</div>
-    <div class="foot-meta">${F.meta}</div>
-  </div></footer>`;
-
-  document.getElementById('app').innerHTML = hero + what + arch + results + hardening + honest + footer;
-})();
-
 /* =====================================================================
    CONTENT MOTION — reveals, staggers, counters, bars, progress
    ===================================================================== */
